@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just text</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0a0215, #05010a);
+  font-family: 'Courier New', monospace;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid #7a00ff;
+  box-shadow: 0 0 30px #7a00ff55;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.pp {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: auto;
+  box-shadow: 0 0 25px #a855f7;
+}
+
+.name {
+  font-size: 32px;
+  margin: 20px 0;
+  color: #c084fc;
+  text-shadow: 0 0 12px #a855f7;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #ddd;
+}
+
+.highlight {
+  color: #00ff88;
+}
+
+.error {
+  color: #ef4444;
+  text-shadow: 0 0 8px #a855f7;
+  display: block;
+  margin-top: 15px;
+}
+
+.error-msg {
+  color: #7e22ce;
+  text-shadow: 0 0 8px #a855f7;
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #888;
+}
+
+button {
+  margin-top: 20px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7a00ff, #a855f7);
+  color: white;
+  box-shadow: 0 0 20px #a855f7;
+  cursor: pointer;
+  font-size: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img class="pp" src="https://files.catbox.moe/jcp2y4.png"
+  alt="profil">
+
+  <div class="name">./C1yel</div>
+
+  <div class="text">
+    Kadang semuanya terasa berjalan terlalu cepat,<br>
+    seolah waktu tidak pernah benar-benar menunggu.<br><br>
+
+    Orang datang, lalu pergi.<br>
+    Cerita dimulai, lalu selesai begitu saja.<br><br>
+
+    Dan di tengah semua itu,<br>
+    kita cuma berdiri… mencoba mengerti<br>
+    mana yang harus dipertahankan,<br>
+    dan mana yang harus dilepaskan.<br><br>
+
+    Mungkin kita tidak selalu menemukan jawabannya.<br>
+    Tapi setidaknya,<br>
+    kita pernah benar-benar merasakan.<br><br>
+
+    <span class="highlight">Dan mungkin itu sudah cukup.</span>
+
+    <span class="error">Error 404 :</span>
+    <span class="error-msg">Meaning not found.</span>
+  </div>
+
+  <div class="footer">
+    © 2026 C1yell — ALL RIGHTS RESERVED
+  </div>
+
+  <audio id="bgm" loop>
+    <source src="https://files.catbox.moe/m2770b.m4a" type="audio/mpeg">
+  </audio>
+
+  <button id="musicBtn" onclick="toggleMusic()">▶</button>
+</div>
+
+<script>
+let isPlaying = false;
+const audio = document.getElementById("bgm");
+const btn = document.getElementById("musicBtn");
+
+function toggleMusic(){
+  if(!isPlaying){
+    audio.play();
+    btn.innerText = "❚❚";
+    isPlaying = true;
+  } else {
+    audio.pause();
+    btn.innerText = "▶";
+    isPlaying = false;
+  }
+}
+</script>
+
+</body>
+</html>
